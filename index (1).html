@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1a3a9c">
+<title>SmartStudy – Study Smarter</title>
+<meta name="claude:search" content="SmartStudy is a working free study web app for high school students, like a simpler Khan Academy hub. Search subjects, open trusted math, science, English and history resources, flip 3D flashcards, take practice quizzes with bold right and wrong feedback, track a daily study streak and badges, and try a safe sign-up with a password checker.">
+<style>
+:root{--bg:#f4f7fd;--card:#fff;--ink:#14213d;--mute:#47506b;--brand:#2457d6;--onb:#fff;--head:#1a3a9c;--accent:#ffb703;--line:#cfd8ec;--soft:#e6eeff;--ok:#0f7a43;--bad:#b42323;--onok:#fff;--focus:#b45309;--sh:0 1px 2px rgba(20,33,61,.08),0 10px 22px -12px rgba(20,33,61,.3);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--card:#172038;--ink:#eef2ff;--mute:#b3bddb;--brand:#9bbcff;--onb:#0b1226;--head:#121b3a;--accent:#ffc83d;--line:#2d3961;--soft:#1f2b52;--ok:#46d68c;--bad:#ff8585;--onok:#0b1226;--focus:#ffd24d;--sh:0 1px 2px rgba(0,0,0,.4),0 10px 22px -12px rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{--bg:#0e1424;--card:#172038;--ink:#eef2ff;--mute:#b3bddb;--brand:#9bbcff;--onb:#0b1226;--head:#121b3a;--accent:#ffc83d;--line:#2d3961;--soft:#1f2b52;--ok:#46d68c;--bad:#ff8585;--onok:#0b1226;--focus:#ffd24d;--sh:0 1px 2px rgba(0,0,0,.4),0 10px 22px -12px rgba(0,0,0,.6)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-70px;background:var(--accent);color:#111;padding:12px 16px;border-radius:8px;z-index:20;font-weight:700}
+.skip:focus{top:8px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:10px}
+header :focus-visible,.hero :focus-visible{outline-color:#fff}
+[tabindex="-1"]:focus{outline:none}
+header{background:var(--head);color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.logo{background:none;border:0;color:#fff;font-weight:800;font-size:1.3rem;padding:6px 4px;min-height:44px;cursor:pointer;font-family:inherit}
+.sw{flex:1 1 220px}
+.sw input{border-color:transparent;border-radius:24px;padding:8px 18px;background:#fff;color:#14213d;margin:0}
+.sw input::placeholder{color:#47506b;opacity:1}
+.hb{background:transparent;border-color:#fff;color:#fff}
+@media(max-width:520px){.sw{order:3;flex-basis:100%}}
+button,.btn{min-height:44px;min-width:44px;padding:10px 16px;border-radius:10px;border:2px solid var(--brand);background:var(--brand);color:var(--onb);font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;transition:transform .12s,box-shadow .15s}
+button:active,.btn:active{transform:scale(.96)}
+.alt{background:transparent;color:var(--brand)}
+@media(hover:hover){.btn:hover,button:hover{box-shadow:0 4px 12px -4px rgba(0,0,0,.4)}}
+.navwrap{position:relative;background:var(--soft)}
+.navwrap:before,.navwrap:after{position:absolute;top:0;bottom:0;width:36px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:var(--brand);pointer-events:none;opacity:0;transition:opacity .2s;z-index:2}
+.navwrap:after{content:"›";right:0;background:linear-gradient(to right,transparent,var(--soft) 65%)}
+.navwrap:before{content:"‹";left:0;background:linear-gradient(to left,transparent,var(--soft) 65%)}
+.navwrap.r:after,.navwrap.l:before{opacity:1}
+nav{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 12px;padding:8px 12px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;scroll-snap-align:start;background:transparent;color:var(--ink);border-color:transparent}
+nav button[aria-current=page]{background:var(--brand);color:var(--onb)}
+main{max-width:820px;margin:0 auto;padding:16px}
+h1,h2,h3{line-height:1.2}
+main>h1{margin:.5em 0;font-size:1.5rem}
+h2{margin:.5em 0;font-size:1.3rem}
+h3{margin:.2em 0}
+p{margin:.4em 0}
+.mute{color:var(--mute)}
+a{color:var(--brand)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:var(--sh)}
+.hero{background:linear-gradient(135deg,#1a3a9c,#5b3fd1);color:#fff;border-radius:20px;padding:28px 18px;text-align:center;box-shadow:var(--sh)}
+.eyebrow{display:inline-block;background:rgba(255,255,255,.2);padding:4px 12px;border-radius:99px;font-weight:700;font-size:.85rem;margin:0}
+.hero h1{margin:.4em 0;font-size:clamp(1.9rem,7vw,2.9rem);font-weight:800;letter-spacing:-.02em}
+.lead{font-size:1.1rem;max-width:34em;margin:.4em auto 1em;color:#eef1ff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ctr{justify-content:center}
+.sp{justify-content:space-between;margin-top:10px}
+.cta{background:var(--accent);border-color:var(--accent);color:#1a1a1a;font-size:1.05rem;padding:12px 22px}
+.ghost{background:transparent;border-color:#fff;color:#fff;font-size:1.05rem;padding:12px 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0;margin:1.2em 0 0;list-style:none}
+.chips li{background:rgba(255,255,255,.16);padding:6px 12px;border-radius:99px;font-size:.9rem}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+@media(max-width:420px){.grid{grid-template-columns:repeat(2,1fr)}}
+.tile{flex-direction:column;min-height:100px;background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:var(--sh);font-size:1.05rem}
+.tile .ic{font-size:2rem;line-height:1}
+@media(hover:hover){.tile:hover{transform:translateY(-3px);border-color:var(--brand)}}
+.dots{display:flex;gap:8px;margin:8px 0}
+.dots span{width:22px;height:22px;border-radius:50%;border:2px solid var(--brand)}
+.dots span.on{background:var(--brand)}
+label{display:block;font-weight:700;margin-top:10px}
+input,textarea,select{width:100%;min-height:44px;font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin:4px 0}
+.fcw{perspective:900px}
+button.fc{position:relative;display:block;width:100%;height:180px;padding:0;border:0;background:none;color:inherit;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+button.fc.flip{transform:rotateY(180deg)}
+button.fc:focus-visible{outline-offset:6px;border-radius:20px}
+@media(hover:hover){button.fc:hover{box-shadow:none}}
+.hint{text-align:center;font-size:.92rem;margin:10px 0 0}
+button.fc:active{transform:scale(.98)}
+button.fc.flip:active{transform:rotateY(180deg) scale(.98)}
+.fc .f{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-size:1.3rem;font-weight:700;box-shadow:var(--sh)}
+.fc .front{background:var(--card);border:2px solid var(--brand);color:var(--ink)}
+.fc .back{background:var(--brand);color:var(--onb);transform:rotateY(180deg)}
+.bar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden;margin:6px 0}
+.bar span{display:block;height:100%;background:var(--brand);transition:width .3s}
+.qq{font-size:1.15rem}
+.opt{display:flex;justify-content:flex-start;gap:12px;width:100%;min-height:54px;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);margin:8px 0}
+.mk{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft);font-weight:800;flex:none}
+.opt.right{background:var(--ok);border-color:var(--ok);color:var(--onok);animation:pop .35s}
+.opt.wrong{background:var(--bad);border-color:var(--bad);color:var(--onok);animation:shake .35s}
+.opt.right .mk,.opt.wrong .mk{background:rgba(255,255,255,.3);color:inherit}
+.opt.dim{background:var(--soft);border-color:transparent;pointer-events:none}
+.fbk{margin-top:10px;font-weight:700}
+.fbk.good,.fbk.bad{padding:12px 14px;border-radius:12px;color:var(--onok)}
+.fbk.good{background:var(--ok)}
+.fbk.bad{background:var(--bad)}
+@keyframes pop{0%{transform:scale(.97)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.rules{padding:0;margin:6px 0;list-style:none}
+.rules li{color:var(--bad);font-weight:600}
+.rules li:before{content:"✗ "}
+.rules li.ok{color:var(--ok)}
+.rules li.ok:before{content:"✓ "}
+.badges{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.badge{padding:8px 14px;border-radius:99px;background:var(--soft);font-weight:700}
+.badge.off{color:var(--mute);font-weight:600}
+footer{max-width:820px;margin:0 auto;padding:10px 16px 28px;color:var(--mute);font-size:.92rem}
+.hide{display:none}
+@media (forced-colors:active){.opt.right{outline:4px solid Highlight}.opt.wrong{outline:4px dashed CanvasText}.fbk.good,.fbk.bad{border:3px solid CanvasText}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#v">Skip to main content</a>
+<header>
+<button class="logo" onclick="show('home')" aria-label="SmartStudy home">🎓 SmartStudy</button>
+<div class="sw"><label class="sr" for="q">Search subjects and topics</label><input id="q" type="search" placeholder="Search a subject or topic…" oninput="search(this.value)" autocomplete="off"></div>
+<button id="acct" class="hb" onclick="show('signup')">Log In / Sign Up</button>
+</header>
+<div class="navwrap" id="nw"><nav id="nav" aria-label="Subjects and tools"></nav></div>
+<main id="v" tabindex="-1"></main>
+<div id="sr" class="sr" aria-live="polite"></div>
+<footer>
+<p id="sync" class="mute" aria-live="polite"></p>
+<p>SmartStudy · Your username is the only name shown. · <button class="alt" onclick="rep(this)" aria-expanded="false" aria-controls="rep">Report a problem</button></p>
+<div id="rep" class="hide card">
+<label for="rt">What went wrong?</label>
+<textarea id="rt" rows="3"></textarea>
+<button onclick="sendRep()">Send report</button> <span id="rm" class="mute" aria-live="polite"></span>
+</div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+var R={
+math:[{n:"Khan Academy",u:"https://www.khanacademy.org/",d:"Free courses from Algebra 1 through Calculus, with practice problems.",k:"algebra geometry calculus trig"},
+{n:"The Organic Chemistry Tutor",u:"https://www.youtube.com/@theorganicchemistrytutor",d:"Step-by-step algebra, trig and calculus videos.",k:"algebra trig calculus tutor"}],
+science:[{n:"CrashCourse",u:"https://www.youtube.com/@crashcourse",d:"Fast, fun biology, chemistry, physics and more.",k:"biology chemistry physics"},
+{n:"PhET Simulations",u:"https://phet.colorado.edu/",d:"Free interactive science and math simulations from CU Boulder.",k:"simulation lab physics chemistry biology"},
+{n:"The Organic Chemistry Tutor",u:"https://www.youtube.com/@theorganicchemistrytutor",d:"Chemistry and physics problem walkthroughs.",k:"chemistry physics tutor"}],
+english:[{n:"CrashCourse Literature",u:"https://www.youtube.com/@crashcourse",d:"Video lessons on books and literary ideas.",k:"literature books novels"},
+{n:"Purdue OWL",u:"https://owl.purdue.edu/",d:"Writing help: essays, grammar and citations.",k:"writing essay grammar citation"},
+{n:"Project Gutenberg",u:"https://www.gutenberg.org/",d:"Tens of thousands of free classic ebooks.",k:"ebooks classics reading"}],
+history:[{n:"CrashCourse History",u:"https://www.youtube.com/@crashcourse",d:"World and U.S. history in short, organized videos.",k:"world us history"},
+{n:"Heimler’s History",u:"https://www.youtube.com/@heimlershistory",d:"AP history and government review videos.",k:"ap apush government review"}]};
+var QZ={
+math:[{q:"Solve: 2x + 6 = 14",o:["x = 4","x = 10","x = 3"],a:0},{q:"What is the slope of y = 3x − 5?",o:["−5","3","5"],a:1}],
+science:[{q:"Which organelle makes most of a cell’s energy?",o:["Nucleus","Ribosome","Mitochondria"],a:2},{q:"What is the chemical symbol for sodium?",o:["Na","So","S"],a:0}],
+english:[{q:"Which sentence is a metaphor?",o:["Her smile was like sunshine.","Her smile was sunshine.","She smiled brightly."],a:1},{q:"The main character of a story is the…",o:["Antagonist","Narrator","Protagonist"],a:2}],
+history:[{q:"Who was the main author of the Declaration of Independence?",o:["Thomas Jefferson","George Washington","Ben Franklin"],a:0},{q:"In what year was the U.S. Constitution signed?",o:["1776","1787","1801"],a:1}]};
+var SUB=["math","science","english","history"],NAMES={math:"Math",science:"Science",english:"English",history:"History"},IC={math:"➗",science:"🔬",english:"📖",history:"🏛️"};
+var S={user:null,studied:[],quizzes:0,best:0,days:[],cards:[{f:"Slope formula",b:"rise ÷ run"},{f:"Powerhouse of the cell",b:"Mitochondria"}]},ci=0,flip=false,quiz=null,started=false,rc=0;
+try{var raw=localStorage.getItem("smartstudy");if(raw){S=Object.assign(S,JSON.parse(raw))}}catch(e){}
+/* ===== Supabase setup: paste your project values here =====
+   Run this SQL once in Supabase (SQL Editor):
+   create table public.progress (user_id uuid primary key references auth.users(id) on delete cascade, data jsonb not null default '{}'::jsonb, updated_at timestamptz not null default now());
+   alter table public.progress enable row level security;
+   create policy "read own" on public.progress for select using (auth.uid() = user_id);
+   create policy "insert own" on public.progress for insert with check (auth.uid() = user_id);
+   create policy "update own" on public.progress for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
+   Use the public anon key only. Never put a service_role key in this file. */
+var SUPABASE_URL="https://fopzxuzmovmizxpspycv.supabase.co";
+var SUPABASE_ANON_KEY="sb_publishable_7CTCY5znpvNLLMXnLtwOzw_PrJm-pY5";
+var sb=null,U=null,syncTimer=null,pulling=false,mode="login",lastPull=0,curv="home";
+try{if(window.supabase&&SUPABASE_URL.indexOf("http")==0){sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}}catch(e){sb=null}
+S.user=null;
+function DEF(){return{studied:[],quizzes:0,best:0,days:[],cards:[{f:"Slope formula",b:"rise ÷ run"},{f:"Powerhouse of the cell",b:"Mitochondria"}]}}
+function uname(){return U?((U.user_metadata&&U.user_metadata.username)||"Student"):null}
+function setSync(m){var e=$("sync");if(e)e.textContent=m}
+function payload(){return{studied:S.studied,quizzes:S.quizzes,best:S.best,days:S.days,cards:S.cards}}
+function local(){try{localStorage.setItem("smartstudy",JSON.stringify(payload()))}catch(e){}}
+function save(){local();if(U&&sb){clearTimeout(syncTimer);setSync("Cloud sync: saving…");syncTimer=setTimeout(push,800)}}
+function push(){if(!U||!sb)return Promise.resolve();
+return sb.from("progress").upsert({user_id:U.id,data:payload(),updated_at:new Date().toISOString()}).then(function(r){setSync(r.error?"Cloud sync: couldn’t save yet. We’ll retry.":"Cloud sync: saved ✓")}).catch(function(){setSync("Cloud sync: offline. We’ll retry.")})}
+function uniq(a){return a.filter(function(x,i){return a.indexOf(x)==i})}
+function isFresh(){var d=DEF();return !S.studied.length&&!S.days.length&&!S.quizzes&&!S.best&&JSON.stringify(S.cards)==JSON.stringify(d.cards)}
+function merge(c){S.studied=uniq((c.studied||[]).concat(S.studied));S.days=uniq((c.days||[]).concat(S.days));S.quizzes=Math.max(S.quizzes,c.quizzes||0);S.best=Math.max(S.best,c.best||0);
+var seen={};S.cards=(c.cards||[]).concat(S.cards).filter(function(x){var k=x.f+"|"+x.b;if(seen[k])return false;seen[k]=1;return true})}
+function take(c){S.studied=c.studied||[];S.days=c.days||[];S.quizzes=c.quizzes||0;S.best=c.best||0;S.cards=c.cards||[];if(ci>=S.cards.length)ci=0}
+function refresh(){if(curv=="home"||curv=="progress"||SUB.indexOf(curv)>=0)show(curv,true);else if(curv=="tools"&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||""))drawc()}
+function pull(first){if(!U||!sb||pulling)return;pulling=true;setSync("Cloud sync: loading…");var before=JSON.stringify(payload());
+sb.from("progress").select("data").eq("user_id",U.id).maybeSingle().then(function(r){if(r.error)throw r.error;var c=r.data&&r.data.data;
+if(c){if(first&&!isFresh())merge(c);else take(c)}
+local();lastPull=Date.now();return push()}).then(function(){pulling=false;if(JSON.stringify(payload())!=before)refresh()}).catch(function(){pulling=false;setSync("Cloud sync: couldn’t load. Using this device’s data.")})}
+function signOut(){if(sb)sb.auth.signOut()}
+function $(id){return document.getElementById(id)}
+function say(m){var e=$("sr");e.textContent="";setTimeout(function(){e.textContent=m},60)}
+function dkey(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function mark(){var t=dkey(new Date());if(S.days.indexOf(t)<0)S.days.push(t);save()}
+function streak(){var n=0,d=new Date(),set={};S.days.forEach(function(x){set[x]=1});if(!set[dkey(d)])d.setDate(d.getDate()-1);while(set[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function week(){var a=[],d=new Date();d.setDate(d.getDate()-6);for(var i=0;i<7;i++){a.push(S.days.indexOf(dkey(d))>=0);d.setDate(d.getDate()+1)}return a}
+function focusH(){var H=$("v").querySelector("h1,h2");if(H){H.tabIndex=-1;H.focus({preventScroll:true})}}
+function cue(){var n=$("nav"),w=$("nw");w.classList.toggle("l",n.scrollLeft>4);w.classList.toggle("r",n.scrollLeft+n.clientWidth<n.scrollWidth-4)}
+$("nav").addEventListener("scroll",cue,{passive:true});window.addEventListener("resize",cue);
+function nav(cur){curv=cur;var items=[["home","Home"]].concat(SUB.map(function(s){return[s,NAMES[s]]})).concat([["tools","Study Tools"],["progress","My Progress"]]);
+$("nav").innerHTML=items.map(function(i){return'<button'+(i[0]==cur?' aria-current="page"':"")+' onclick="show(\''+i[0]+'\')">'+i[1]+"</button>"}).join("");
+$("acct").textContent=uname()?"Hi, "+uname()+" · Log out":"Log In / Sign Up";
+try{var on=$("nav").querySelector("[aria-current]");if(on)on.scrollIntoView({inline:"center",block:"nearest"})}catch(e){}
+setTimeout(cue,0)}
+function show(id,nf){$("q").value&&!nf&&($("q").value="");var h="";
+if(id=="home"){var n=streak();h='<section class="hero"><p class="eyebrow">Free for high school students</p><h1>Study smarter in 10 minutes a day.</h1><p class="lead">Trusted lessons, flashcards and quick quizzes for math, science, English and history, all in one place.</p><div class="row ctr"><button class="cta" onclick="show(\'math\')">Start studying →</button><button class="ghost" onclick="startQuiz(\'math\')">Try a quick quiz</button></div><ul class="chips"><li>100% free</li><li>No sign-up needed</li><li>Works on any phone</li></ul></section>'
++'<h2>Pick a subject</h2><div class="grid">'+SUB.map(function(s){return'<button class="tile" onclick="show(\''+s+'\')"><span class="ic" aria-hidden="true">'+IC[s]+"</span>"+NAMES[s]+"</button>"}).join("")+"</div>"
++'<div class="card"><h2 style="margin-top:0">🔥 '+n+'-day streak</h2><div class="dots" role="img" aria-label="Studied on '+week().filter(Boolean).length+' of the last 7 days">'+week().map(function(x){return'<span class="'+(x?"on":"")+'"></span>'}).join("")+'</div><p class="mute">Open a resource, flip a flashcard or finish a quiz to keep it going.</p><button class="alt" onclick="show(\'tools\')">Open study tools</button></div>'}
+else if(SUB.indexOf(id)>=0){h="<h1>"+NAMES[id]+"</h1>"+R[id].map(function(r,i){var key=id+i,done=S.studied.indexOf(key)>=0;
+return'<div class="card"><h3>'+r.n+'</h3><p>'+r.d+'</p><div class="row"><a class="btn" href="'+r.u+'" target="_blank" rel="noopener noreferrer">Open <span aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a><button class="alt" aria-pressed="'+done+'" onclick="studied(\''+key+'\',\''+id+'\')">'+(done?"✓ Studied":"Mark as studied")+"</button></div></div>"}).join("")
++'<div class="card"><button onclick="startQuiz(\''+id+'\')">Take a '+NAMES[id]+" quiz</button></div>"}
+else if(id=="tools"){h='<h1>Flashcards</h1><div class="card"><div class="fcw"><button class="fc" id="fc" onclick="flipc()"><span class="f front" id="ff"></span><span class="f back" id="fk"></span></button></div><p class="mute hint">Tap the card to flip it. Use ◀ ▶ for the next card.</p><div class="row sp"><button class="alt" onclick="mv(-1)" aria-label="Previous card">◀</button><span id="fn" class="mute"></span><button class="alt" onclick="mv(1)" aria-label="Next card">▶</button></div><button class="alt" style="margin-top:10px" onclick="delc()">Delete this card</button></div>'
++'<div class="card"><h3>Make a card</h3><label for="cf">Front (question)</label><input id="cf"><label for="cb">Back (answer)</label><input id="cb"><button style="margin-top:10px" onclick="addc()">Add card</button></div>'
++'<h2>Practice quiz</h2><div class="card"><label for="qs">Subject</label><div class="row"><select id="qs" style="flex:1">'+SUB.map(function(s){return'<option value="'+s+'">'+NAMES[s]+"</option>"}).join("")+'</select><button onclick="startQuiz($(\'qs\').value)">Start</button></div></div>'}
+else if(id=="progress"){var bs=[["First quiz",S.quizzes>=1],["Perfect score",S.best>=100],["3-day streak",streak()>=3],["5 resources studied",S.studied.length>=5]];
+h='<h1>My progress</h1><div class="card"><p>🔥 Streak: <b>'+streak()+"</b> day(s)</p><p>📚 Resources studied: <b>"+S.studied.length+"</b></p><p>📝 Quizzes taken: <b>"+S.quizzes+"</b> · Best score: <b>"+S.best+"%</b></p></div>"
++'<div class="card"><h3>Badges</h3><ul class="badges">'+bs.map(function(b){return'<li class="badge '+(b[1]?"":"off")+'">'+(b[1]?"🏅 ":"🔒 ")+b[0]+(b[1]?" (earned)":" (locked)")+"</li>"}).join("")+'</ul></div><button class="alt" onclick="reset(this)">Reset my progress</button>'}
+else if(id=="signup"){if(U){signOut();return}h=authView()}
+else if(id=="newpw"){h='<h1>Set a new password</h1><div class="card"><form onsubmit="return doNewPw(event)" novalidate><label for="pw">New password</label><input id="pw" type="password" autocomplete="new-password" aria-describedby="rl" oninput="rules()"><ul class="rules" id="rl"></ul><button type="submit" style="margin-top:10px">Update password</button><p id="sm" role="status" class="mute"></p></form></div>'}
+$("v").innerHTML=h;nav(id);if(id=="tools")drawc();if(id=="signup"||id=="newpw")rules();if(started&&!nf)focusH();started=true;if(!nf)window.scrollTo(0,0)}
+function studied(k,id){var i=S.studied.indexOf(k);if(i<0)S.studied.push(k);mark();show(id,true);say("Marked as studied")}
+function search(v){v=v.trim().toLowerCase();if(!v){if($("cnt"))show("home",true);return}
+if(!$("cnt")){$("v").innerHTML='<h1>Search results</h1><p id="cnt" class="mute" aria-live="polite"></p><div id="res"></div>';nav("")}
+var out=[];SUB.forEach(function(s){R[s].forEach(function(r){if((NAMES[s]+" "+r.n+" "+r.d+" "+r.k).toLowerCase().indexOf(v)>=0)out.push([s,r])})});
+$("cnt").textContent=out.length+" result"+(out.length==1?"":"s")+" for “"+v+"”";
+$("res").innerHTML=out.length?out.map(function(o){return'<div class="card"><span class="mute">'+NAMES[o[0]]+"</span><h3>"+o[1].n+"</h3><p>"+o[1].d+'</p><a class="btn" href="'+o[1].u+'" target="_blank" rel="noopener noreferrer">Open <span aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a></div>'}).join(""):'<div class="card">No matches yet. Try “algebra”, “essay” or “history”.</div>'}
+function drawc(){var c=S.cards,f=$("fc");if(!c.length){$("ff").textContent="No cards yet. Add one below!";$("fk").textContent="";f.classList.remove("flip");f.setAttribute("aria-label","No cards yet");$("fn").textContent="";return}
+$("ff").textContent=c[ci].f;$("fk").textContent=c[ci].b;f.classList.toggle("flip",flip);
+f.setAttribute("aria-label","Flashcard "+(ci+1)+" of "+c.length+". "+(flip?"Answer: "+c[ci].b+". Tap to see the question.":"Question: "+c[ci].f+". Tap to see the answer."));
+$("fn").textContent=(ci+1)+" of "+c.length}
+function flipc(){if(!S.cards.length)return;flip=!flip;drawc();say(flip?"Answer: "+S.cards[ci].b:"Question: "+S.cards[ci].f);mark()}
+function mv(d){if(!S.cards.length)return;ci=(ci+d+S.cards.length)%S.cards.length;flip=false;drawc();say("Card "+(ci+1)+" of "+S.cards.length+". Question: "+S.cards[ci].f)}
+function addc(){var f=$("cf").value.trim(),b=$("cb").value.trim();if(!f||!b){say("Fill in both the front and the back.");return}S.cards.push({f:f,b:b});ci=S.cards.length-1;flip=false;mark();$("cf").value="";$("cb").value="";drawc();say("Card added")}
+function delc(){if(!S.cards.length)return;S.cards.splice(ci,1);ci=0;flip=false;save();drawc();say("Card deleted")}
+function startQuiz(s){quiz={s:s,i:0,score:0,locked:false};drawq()}
+function drawq(){var q=quiz,qs=QZ[q.s];nav("");
+if(q.i>=qs.length){var pct=Math.round(q.score/qs.length*100);S.quizzes++;S.best=Math.max(S.best,pct);mark();
+$("v").innerHTML='<h1>Quiz done!</h1><div class="card"><p style="font-size:1.4rem;font-weight:800">'+(pct>=100?"🏆 Perfect! ":pct>=50?"👍 Nice work. ":"💪 Keep practicing. ")+"You scored "+q.score+" / "+qs.length+" ("+pct+'%)</p><div class="row"><button onclick="startQuiz(\''+q.s+'\')">Try again</button><button class="alt" onclick="show(\'progress\')">See progress</button></div></div>';focusH();say("Quiz finished. You scored "+q.score+" out of "+qs.length);return}
+var x=qs[q.i],L=["A","B","C","D"];
+$("v").innerHTML="<h1>"+NAMES[q.s]+' quiz</h1><div class="bar" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="'+qs.length+'" aria-valuenow="'+q.i+'"><span style="width:'+Math.round(q.i/qs.length*100)+'%"></span></div><p class="mute">Question '+(q.i+1)+" of "+qs.length+'</p><div class="card"><p class="qq"><strong>'+x.q+"</strong></p>"+x.o.map(function(o,i){return'<button class="opt" onclick="pick('+i+',this)"><span class="mk" aria-hidden="true">'+L[i]+"</span><span>"+o+"</span></button>"}).join("")+'<div id="fbk" class="fbk" aria-live="polite"></div><div id="nx"></div></div>';focusH()}
+function pick(i,el){if(quiz.locked)return;quiz.locked=true;var x=QZ[quiz.s][quiz.i],bs=[].slice.call(document.querySelectorAll(".opt")),ok=i==x.a;
+bs.forEach(function(b){b.classList.add("dim");b.setAttribute("aria-disabled","true")});el.classList.remove("dim");bs[x.a].classList.remove("dim");bs[x.a].classList.add("right");bs[x.a].querySelector(".mk").textContent="✓";
+if(ok)quiz.score++;else{el.classList.add("wrong");el.querySelector(".mk").textContent="✗"}
+var f=$("fbk");f.className="fbk "+(ok?"good":"bad");f.textContent=ok?"✓ Correct! Nice work.":"✗ Not quite. The correct answer is: "+x.o[x.a];
+$("nx").innerHTML='<button style="margin-top:10px" id="nb" onclick="nextq()">'+(quiz.i+1>=QZ[quiz.s].length?"Finish":"Next question →")+"</button>";$("nb").setAttribute("aria-describedby","fbk");$("nb").focus()}
+function nextq(){quiz.i++;quiz.locked=false;drawq()}
+function rules(){var p=($("pw")||{}).value||"",r=[[p.length>=10,"At least 10 characters"],[/[A-Z]/.test(p),"An uppercase letter"],[/[a-z]/.test(p),"A lowercase letter"],[/[0-9]/.test(p),"A number"],[/[^A-Za-z0-9]/.test(p),"A symbol like ! or #"]];
+$("rl").innerHTML=r.map(function(x){return'<li class="'+(x[0]?"ok":"")+'">'+x[1]+"</li>"}).join("");return r.every(function(x){return x[0]})}
+function authView(){var su=mode=="signup";
+return'<h1>'+(su?"Create your account":"Log in")+'</h1><div class="card"><div class="row" role="group" aria-label="Choose log in or sign up"><button class="'+(su?"alt":"")+'" aria-pressed="'+!su+'" onclick="setMode(\'login\')">Log in</button><button class="'+(su?"":"alt")+'" aria-pressed="'+su+'" onclick="setMode(\'signup\')">Sign up</button></div>'
++'<form onsubmit="return doAuth(event)" novalidate><label for="em">Email</label><input id="em" type="email" autocomplete="email" inputmode="email">'
++(su?'<label for="un">Username (the only name others see)</label><input id="un" autocomplete="username" autocapitalize="none">':"")
++'<label for="pw">Password</label><input id="pw" type="password" autocomplete="'+(su?"new-password":"current-password")+'" aria-describedby="rl" oninput="rules()"><ul class="rules'+(su?"":" hide")+'" id="rl"></ul>'
++'<div class="row" style="margin-top:10px"><button id="ab" type="submit">'+(su?"Create account":"Log in")+'</button>'+(su?"":'<button type="button" class="alt" onclick="forgot()">Forgot password?</button>')+'</div><p id="sm" role="status" class="mute"></p></form>'
++'<p class="mute">'+(sb?"Your progress syncs to your account on every device.":"⚠ Cloud sync isn’t set up yet. Add your Supabase URL and anon key at the top of the script.")+"</p></div>"}
+function setMode(m){mode=m;show("signup",true);var e=$("em");if(e)e.focus()}
+function msg(t,bad){var m=$("sm");if(!m)return;m.textContent=(bad?"⚠ ":"")+t;m.style.color=bad?"var(--bad)":""}
+function authErr(e){var m=(e&&e.message)||"";if(/invalid login/i.test(m))return"That email or password isn’t right.";if(/already registered|already exists/i.test(m))return"An account with that email already exists. Try logging in.";if(/confirm/i.test(m))return"Please confirm your email first, then log in.";if(/rate|too many|seconds/i.test(m))return"Too many tries. Please wait a minute and try again.";if(/fetch|network/i.test(m))return"Can’t reach the server. Check your connection.";return"Something went wrong. Please try again."}
+function doAuth(ev){ev.preventDefault();if(!sb){msg("Cloud sync isn’t set up yet. Add your Supabase URL and key at the top of the script.",1);return false}
+var em=$("em").value.trim(),pw=$("pw").value,b=$("ab");
+if(!/^\S+@\S+\.\S+$/.test(em)){msg("Enter a valid email address.",1);return false}
+var done=function(){b.disabled=false};
+if(mode=="signup"){var un=$("un").value.trim();
+if(!/^[A-Za-z0-9_]{3,20}$/.test(un)){msg("Username must be 3–20 letters, numbers or underscores.",1);return false}
+if(!rules()){msg("Your password needs to meet every rule above.",1);return false}
+b.disabled=true;msg("Creating your account…");
+sb.auth.signUp({email:em,password:pw,options:{data:{username:un},emailRedirectTo:location.href.split("#")[0]}}).then(function(r){done();if(r.error)return msg(authErr(r.error),1);if(!r.data.session)msg("Almost done! Check your email to confirm your account, then log in.")}).catch(function(e){done();msg(authErr(e),1)})}
+else{if(!pw){msg("Enter your password.",1);return false}b.disabled=true;msg("Logging in…");
+sb.auth.signInWithPassword({email:em,password:pw}).then(function(r){done();if(r.error)msg(authErr(r.error),1)}).catch(function(e){done();msg(authErr(e),1)})}
+return false}
+function forgot(){if(!sb){msg("Cloud sync isn’t set up yet.",1);return}var em=$("em").value.trim();if(!/^\S+@\S+\.\S+$/.test(em)){msg("Type your email above first.",1);return}
+sb.auth.resetPasswordForEmail(em,{redirectTo:location.href.split("#")[0]}).then(function(r){msg(r.error?authErr(r.error):"If that email has an account, we sent a reset link.",!!r.error)}).catch(function(e){msg(authErr(e),1)})}
+function doNewPw(ev){ev.preventDefault();if(!rules()){msg("Your password needs to meet every rule above.",1);return false}
+sb.auth.updateUser({password:$("pw").value}).then(function(r){if(r.error)return msg(authErr(r.error),1);show("home");say("Password updated")}).catch(function(e){msg(authErr(e),1)});return false}
+function reset(b){if(!rc){rc=1;b.textContent="Tap again to confirm reset";setTimeout(function(){rc=0;if(b.isConnected)b.textContent="Reset my progress"},4000);return}rc=0;S.studied=[];S.quizzes=0;S.best=0;S.days=[];save();show("progress")}
+function rep(b){var r=$("rep");r.classList.toggle("hide");b.setAttribute("aria-expanded",String(!r.classList.contains("hide")))}
+function sendRep(){if(!$("rt").value.trim()){$("rm").textContent="Please describe the problem first.";return}$("rt").value="";$("rm").textContent="Thanks! A moderator would review this (demo)."}
+if(sb){sb.auth.onAuthStateChange(function(ev,ses){setTimeout(function(){var was=U&&U.id;U=ses?ses.user:null;
+if(ev=="PASSWORD_RECOVERY"){show("newpw");return}
+if(ev=="SIGNED_OUT"){var d=DEF();S.studied=d.studied;S.days=d.days;S.quizzes=0;S.best=0;S.cards=d.cards;ci=0;local();setSync("Signed out. Sign in to sync your progress.");show("home");return}
+if(U&&U.id!==was){pull(true);if(curv=="signup")show("home");else nav(curv)}
+},0)})}
+document.addEventListener("keydown",function(e){if(curv=="tools"&&document.activeElement===$("fc")){if(e.key=="ArrowRight"){e.preventDefault();mv(1);$("fc").focus()}else if(e.key=="ArrowLeft"){e.preventDefault();mv(-1);$("fc").focus()}}});
+window.addEventListener("online",function(){if(U)push()});
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&U&&Date.now()-lastPull>30000)pull(false)});
+setSync(sb?"Sign in to sync your progress across devices.":"Cloud sync is off until you add your Supabase keys.");
+show("home");
+</script>
+</body>
+</html>
